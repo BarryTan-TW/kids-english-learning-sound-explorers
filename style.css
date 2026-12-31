@@ -78,7 +78,7 @@ progress::-moz-progress-bar{background:#0db5a1}
 .options button,.tiles button,.slots button{background:white;box-shadow:0 4px #b9d5e3;border:2px solid #c6e4ec;padding:18px 8px;overflow-wrap:anywhere}
 .options button:enabled:hover,.tiles button:enabled:hover{background:#fff1b7;border-color:#efb643}
 .slots,.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:24px auto}
-.slots>*,.tiles button{font-size:24px;width:43px;height:50px;display:grid;place-items:center;padding:0}
+.slots>*,.tiles button,.slots button{font-size:24px;width:43px;height:50px;display:grid;place-items:center;padding:0;line-height:1}
 .slots span{border-bottom:3px solid #78acc5}
 .slots button{background:#ddf8ef;border-color:#83d5c6}
 #result,#audio-error,#warning{font-weight:bold;color:#a13726}
@@ -117,7 +117,7 @@ dialog::backdrop{background:#13375b77}
  .mission span,.mission small{font-size:12px}
  .welcome img{width:80px}
  .listen button,#play{font-size:16px;padding:13px}
- .slots>*,.tiles button{width:37px;height:44px}
+ .slots>*,.tiles button,.slots button{width:37px;height:44px}
  .options{gap:10px}
  main{grid-template-columns:minmax(0,1fr)}
 }
