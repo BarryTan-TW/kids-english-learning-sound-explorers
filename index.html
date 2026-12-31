@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>音之探險隊｜Sound Explorers</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="words.js"></script>
+  <script defer src="missions.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header>
+    <button class="brand" id="home"><span class="logo" aria-hidden="true">♫</span> SOUND EXPLORERS</button>
+    <button id="help" class="pill">？ 遊戲說明</button>
+  </header>
+  <p id="warning" role="alert" hidden>無法儲存進度。請允許瀏覽器儲存網站資料，並使用一般視窗。</p>
+  <main id="game"></main>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <audio id="voice" preload="auto"></audio>
+</body>
+</html>
