@@ -250,3 +250,4 @@ document.addEventListener('keydown',e=>{
   else if (e.key==='Enter' && document.activeElement===document.body) $('submit').click();
 });
 lobby();
+$('loading').remove();

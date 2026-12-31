@@ -4,12 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>音之探險隊｜Sound Explorers</title>
-  <link rel="stylesheet" href="style.css">
+  <style>
+    html{background:#9adefc}
+    #loading{position:fixed;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:14px;padding:24px;text-align:center;background:#9adefc;color:#20375c;font:800 18px/1.6 "PingFang TC","Microsoft JhengHei",sans-serif}
+    #loading b{font-size:36px}
+    #loading i{width:44px;height:44px;border:6px solid #fff;border-top-color:#ff763e;border-radius:50%;animation:spin 1s linear infinite}
+    #loading .slow{visibility:hidden;animation:show 0s 6s forwards}
+    #loading button{font:inherit;color:inherit;border:0;border-radius:16px;padding:12px 24px;background:#ffcf46;cursor:pointer}
+    [data-failed] #loading :is(i,.wait,.slow),html:not([data-failed]) #loading .fail{display:none}
+    @keyframes spin{to{transform:rotate(1turn)}}
+    @keyframes show{to{visibility:visible}}
+  </style>
+  <script>
+    addEventListener('error', e => {
+      if (e.target.tagName === 'SCRIPT') document.documentElement.dataset.failed = '';
+    }, true);
+  </script>
+  <link rel="preload" as="image" href="fox.svg">
+  <link rel="preload" as="image" href="coast.svg">
   <script defer src="words.js"></script>
   <script defer src="missions.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
+  <div id="loading" role="status">
+    <b>音之探險隊</b><i></i>
+    <span class="wait">遊戲載入中…</span>
+    <span class="slow">網路有點慢，請再等一下。</span>
+    <span class="fail">遊戲沒有載入成功，請檢查網路後再試一次。</span>
+    <button class="fail" onclick="location.reload()">重新載入</button>
+  </div>
+  <!-- Kept after #loading so the loading screen can paint before the stylesheet arrives. -->
+  <link rel="stylesheet" href="style.css">
   <header>
     <button class="brand" id="home"><span class="logo" aria-hidden="true">♫</span> SOUND EXPLORERS</button>
     <button id="help" class="pill">？ 遊戲說明</button>
